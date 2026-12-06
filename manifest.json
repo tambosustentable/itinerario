@@ -1,0 +1,9 @@
+{
+  "name": "Itinerario salida a campo",
+  "short_name": "Itinerario",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#EEF3F8",
+  "theme_color": "#00488a",
+  "icons": [{ "src": "icono.png", "sizes": "180x180", "type": "image/png" }]
+}
