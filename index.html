@@ -7,15 +7,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Itinerario">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#00488a">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="apple-touch-icon" href="icono.png">
 <link rel="icon" href="icono.png">
 <link rel="manifest" href="manifest.json">
 <title>Itinerario salida a campo</title>
-<style>body{margin:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#EEF3F8;color:#00488a;display:grid;place-items:center;min-height:100vh;text-align:center}button{font:inherit;font-weight:600;padding:12px 20px;border-radius:10px;border:0;background:#00488a;color:#fff}</style>
+<style>html,body{margin:0;background:#FFFFFF}body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#00488a;display:grid;place-items:center;min-height:100vh;min-height:100dvh;text-align:center}#m img{width:33.33vw;height:auto;display:block;margin:0 auto}#m p{font-size:clamp(20px,5.5vw,26px);font-weight:600;margin:18px 0 0}button{font:inherit;font-size:18px;font-weight:600;padding:12px 20px;border-radius:10px;border:0;background:#00488a;color:#fff;margin-top:12px}</style>
 </head>
 <body>
-<div id="m"><img src="icono.png" width="96" height="96" alt=""><p>Cargando…</p></div>
+<div id="m"><img src="icono.png" alt=""><p>Cargando…</p></div>
 <script>
 // Itinerario salida a campo (Tambo Sustentable): carga la pantalla desde Google Apps Script.
 (function(){
@@ -23,7 +23,7 @@ const URL_APP="https://script.google.com/macros/s/AKfycbwplOnEVdO0ZS3mwvtqmW2itg
 fetch(URL_APP+"?vista=app").then(r=>{if(!r.ok)throw new Error();return r.text()}).then(h=>{
   if(h.indexOf("Itinerario")<0)throw new Error();
   document.open();document.write(h);document.close();
-}).catch(()=>{document.getElementById("m").innerHTML='<img src="icono.png" width="96" height="96" alt=""><p>No se pudo cargar. Revisá la conexión.</p><button onclick="location.reload()">Reintentar</button>'});
+}).catch(()=>{document.getElementById("m").innerHTML='<img src="icono.png" alt=""><p>No se pudo cargar. Revisá la conexión.</p><button onclick="location.reload()">Reintentar</button>'});
 })();
 </script>
 </body>
