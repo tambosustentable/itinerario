@@ -12,7 +12,7 @@
 <link rel="icon" href="icono.png">
 <link rel="manifest" href="manifest.json">
 <title>Itinerario salida a campo</title>
-<style>html,body{margin:0;background:#FFFFFF}body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#00488a;display:grid;place-items:center;min-height:100vh;min-height:100dvh;text-align:center}#m img{width:33.33vw;height:auto;display:block;margin:0 auto}#m p{font-size:clamp(20px,5.5vw,26px);font-weight:600;margin:18px 0 0}button{font:inherit;font-size:18px;font-weight:600;padding:12px 20px;border-radius:10px;border:0;background:#00488a;color:#fff;margin-top:12px}</style>
+<style>html,body{margin:0;background:#FFFFFF}body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#00488a;display:grid;place-items:center;min-height:100vh;min-height:100dvh;text-align:center}#m{transform:translateY(-3.5vh)}#m img{width:33.33vw;height:auto;display:block;margin:0 auto}#m p{font-size:clamp(20px,5.5vw,26px);font-weight:600;margin:18px 0 0}button{font:inherit;font-size:18px;font-weight:600;padding:12px 20px;border-radius:10px;border:0;background:#00488a;color:#fff;margin-top:12px}</style>
 </head>
 <body>
 <div id="m"><img src="icono.png" alt=""><p>Cargando…</p></div>
@@ -20,10 +20,17 @@
 // Itinerario salida a campo (Tambo Sustentable): carga la pantalla desde Google Apps Script.
 (function(){
 const URL_APP="https://script.google.com/macros/s/AKfycbwplOnEVdO0ZS3mwvtqmW2itgIORv_FhP_La0RuCD-KthktPxLDyd2UHgcVBO-pCAqPVw/exec";
-fetch(URL_APP+"?vista=app").then(r=>{if(!r.ok)throw new Error();return r.text()}).then(h=>{
+const CLAVE="itinerario_pantalla";
+const mostrar=h=>{document.open();document.write(h);document.close()};
+let guardada=null;try{guardada=localStorage.getItem(CLAVE)}catch(e){}
+// Pide la pantalla a Google y la guarda en el celular para la próxima vez
+const nueva=fetch(URL_APP+"?vista=app").then(r=>{if(!r.ok)throw new Error();return r.text()}).then(h=>{
   if(h.indexOf("Itinerario")<0)throw new Error();
-  document.open();document.write(h);document.close();
-}).catch(()=>{document.getElementById("m").innerHTML='<img src="icono.png" alt=""><p>No se pudo cargar. Revisá la conexión.</p><button onclick="location.reload()">Reintentar</button>'});
+  try{localStorage.setItem(CLAVE,h)}catch(e){}
+  return h;
+});
+if(guardada&&guardada.indexOf("Itinerario")>=0){mostrar(guardada);nueva.catch(()=>{});}
+else nueva.then(mostrar).catch(()=>{document.getElementById("m").innerHTML='<img src="icono.png" alt=""><p>No se pudo cargar. Revisá la conexión.</p><button onclick="location.reload()">Reintentar</button>'});
 })();
 </script>
 </body>
